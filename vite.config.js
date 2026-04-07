@@ -6,6 +6,10 @@ export default defineConfig({
   base: '/qr-generator/',
   server: {
     port: 9090,
-    open: true
+    open: true,
+    hmr: true,
+    watch: {
+      usePolling: true
+    }
   }
 })
