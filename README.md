@@ -1,103 +1,331 @@
-# QR Code Generator
+# QR Code Generator 🎨
 
-A modern, fully-featured web application for generating customizable QR codes with live preview and multiple export options.
+Modern web application untuk generate QR code dengan customization lengkap, live preview, dan multiple export options.
 
-## Features
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![React](https://img.shields.io/badge/react-18-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-### Core Functionality
-- ✅ **Live Preview** - Instant QR code generation as you type
-- ✅ **URL & Text Support** - Generate QR codes from any URL or text
-- ✅ **Input Validation** - Prevents empty QR code generation
+---
 
-### Customization Options
-- 🎨 **Color Customization** - Change foreground and background colors
-- 🔲 **Multiple Styles** - Square, rounded, dots, circles, classy, and more
-- 📏 **Adjustable Size** - 200px to 800px resolution
-- 📐 **Margin Control** - Adjust spacing around QR code
-- 🖼️ **Logo Upload** - Add custom logo in center with automatic error correction
-- ⚠️ **Contrast Warning** - Automatic alerts for low contrast combinations
+## ✨ Features
 
-### Export Options
-- 📥 **PNG Export** - High-resolution (2048x2048px) raster format
-- 📥 **JPG Export** - High-resolution compressed format (95% quality)
-- 📥 **SVG Export** - Scalable vector format (infinite resolution)
-- 📥 **PDF Export** - Print-ready document format (2048px embedded)
-- 🎨 **Professional Quality** - All exports at 2048px for crisp printing and zooming
+### 📱 Data Types Support
+- **URL** - Website links
+- **Text** - Plain text messages
+- **WiFi** - WiFi credentials untuk auto-connect
+- **vCard** - Contact information
+- **Email** - Email addresses dengan subject & body
+- **SMS** - SMS dengan nomor & pesan
+- **Phone** - Phone numbers
 
-### Additional Features
-- 🌙 **Dark Mode** - Full dark theme support with system preference detection
-- 📱 **Responsive Design** - Works on desktop, tablet, and mobile
-- 🎨 **Preset Themes** - 16 beautiful color themes including 8 red variants (Cherry, Ruby, Crimson, Wine, Fire, Blood, Scarlet, Burgundy)
-- 📜 **History** - Saves last 10 generated QR codes with localStorage
-- ⚡ **Fast & Lightweight** - Fully browser-based, no backend required
-- 🔒 **Privacy First** - All processing happens locally in your browser
-- 📴 **Offline Support** - Works without internet after initial load
+### 🎨 Customization
+- **Color Picker** - 36 preset colors + custom color picker untuk foreground & background
+- **QR Styles** - 6 style options: Rounded, Dots, Square, Classy, Classy Rounded, Extra Rounded
+- **Corner Styles** - Customize corner squares dan corner dots secara terpisah
+- **Size Control** - Ukuran preview 200px - 500px
+- **Margin Control** - Margin 0px - 50px
+- **Logo Upload** - Upload logo custom di tengah QR (max 2MB, auto error correction ke High)
+- **24 Preset Themes** - Termasuk Red Alert, White Red, Teal Punch, Indigo Burst, Emerald Lux, dll
 
-## Installation
+### 📤 Export Options
+- **PNG** - High-resolution (2048×2048px) untuk digital use
+- **JPG** - Compressed format (2048×2048px, 95% quality)
+- **SVG** - Scalable vector untuk print berkualitas infinite
+- **PDF** - Print-ready document format (A4 paper)
+- **Quick Actions** - Copy to clipboard & Share via Web Share API
 
-### Option 1: Docker (Recommended)
+### 🎯 User Experience
+- ✅ **Live Preview** - Real-time QR generation
+- ✅ **Contrast Warning** - Alert untuk low contrast combinations
+- ✅ **Responsive Design** - Mobile, tablet, dan desktop friendly
+- ✅ **Dark Mode** - Full dark theme support
+- ✅ **Sticky Preview** - Preview panel tetap visible saat scroll
+- ✅ **Hot Reload** - Instant refresh saat development
+- ✅ **Privacy First** - Semua processing di browser, no server upload
+- ✅ **Offline Support** - Works without internet after initial load
 
-**Easiest way to run the application:**
+---
+
+## 🚀 Quick Start
+
+### Option 1: Standalone (No Installation) ⚡
+
+**Paling mudah** - Tidak perlu install apapun!
+
+1. Buka folder `standalone/`
+2. Double-click `qr-generator.html`
+3. Browser akan membuka aplikasi - langsung bisa digunakan!
+
+✅ No Node.js required  
+✅ No npm install  
+✅ Works offline  
+✅ All features included
+
+---
+
+### Option 2: Docker (Production Ready) 🐳
+
+**Recommended untuk deployment**
 
 ```bash
-# Start with Docker Compose
+# Start aplikasi
 docker-compose up -d
 
-# Access at http://localhost:3000
+# Akses di http://localhost:3000
 ```
 
-See [DOCKER.md](DOCKER.md) for complete Docker documentation.
+**Development mode dengan hot reload:**
+```bash
+docker-compose --profile dev up qrcode-generator-dev
 
-### Option 2: Node.js
+# Dev server di http://localhost:3001
+```
 
-1. **Clone or download this repository**
+**Docker commands:**
+```bash
+# Stop containers
+docker-compose down
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+# View logs
+docker-compose logs -f
 
-3. **Run development server**
-   ```bash
-   npm run dev
-   ```
+# Rebuild
+docker-compose up --build
+```
 
-4. **Build for production**
-   ```bash
-   npm run build
-   ```
+---
 
-5. **Preview production build**
-   ```bash
-   npm run preview
-   ```
+### Option 3: Node.js Development 💻
 
-### Option 3: Standalone (No Installation)
+**Untuk development dan customization**
 
-Simply open `standalone/qr-generator.html` in your browser - no installation required!
+#### Prerequisites
+- Node.js 18+ ([Download here](https://nodejs.org/))
 
-## Usage
+#### Installation
+```bash
+# 1. Install dependencies
+npm install
 
-1. **Enter Content**: Type or paste any URL or text in the input field
-2. **Customize**: Choose colors, styles, size, and margin
-3. **Add Logo** (Optional): Upload a logo to place in the center
-4. **Apply Theme** (Optional): Select from preset color themes
-5. **Export**: Download in your preferred format (PNG, JPG, SVG, or PDF)
+# 2. Run development server
+npm run dev
+# Server akan buka di http://localhost:9090
 
-## Technology Stack
+# 3. Build untuk production
+npm run build
 
-- **React 18** - UI framework
-- **Vite** - Build tool and dev server
-- **TailwindCSS** - Styling
-- **qr-code-styling** - QR code generation library
-- **jsPDF** - PDF export functionality
-- **Lucide React** - Modern icon library
+# 4. Preview production build
+npm run preview
+```
 
-## Browser Compatibility
+#### Available Scripts
+```bash
+npm run dev      # Start dev server dengan hot reload
+npm run build    # Build production files ke folder dist/
+npm run preview  # Preview production build locally
+npm run lint     # Run ESLint untuk check code quality
+```
 
-Works on all modern browsers:
-- Chrome/Edge 90+
-- Firefox 88+
+---
+
+## 📖 Usage Guide
+
+### Basic Usage
+1. **Pilih Data Type** - URL, Text, WiFi, vCard, Email, SMS, atau Phone
+2. **Input Data** - Masukkan data sesuai type yang dipilih
+3. **Customize** - Pilih warna, style, size sesuai kebutuhan
+4. **Preview** - Lihat hasil QR code di panel kanan
+5. **Export** - Download dalam format yang diinginkan
+
+### Tips untuk QR Code Terbaik
+
+#### Color Contrast
+- Gunakan **high contrast** antara foreground dan background
+- Dark on light atau light on dark paling mudah di-scan
+- Aplikasi akan memberi warning jika contrast terlalu rendah
+
+#### Error Correction Levels
+- **L (Low 7%)** - Untuk QR simple tanpa logo, ukuran file kecil
+- **M (Medium 15%)** - Default, seimbang antara ukuran dan reliability
+- **Q (Quartile 25%)** - Lebih aman untuk QR yang akan banyak digunakan
+- **H (High 30%)** - Otomatis dipilih saat upload logo, paling aman
+
+#### Export Guidelines
+- **PNG** - Best untuk web dan digital display
+- **JPG** - Untuk file size lebih kecil, background tidak transparent
+- **SVG** - Perfect untuk print, zoom tanpa pixelated
+- **PDF** - Ready untuk print di kertas A4
+
+#### Logo Upload
+- Max file size: **2MB**
+- Format support: PNG, JPG, GIF, WebP, SVG
+- Error correction otomatis dinaikkan ke **High (H)** saat upload logo
+- Logo akan di-center dengan margin 5px
+
+---
+
+## 🏗️ Technology Stack
+
+### Frontend
+- **React 18** - UI framework dengan hooks
+- **Vite** - Lightning fast build tool & dev server
+- **TailwindCSS 3** - Utility-first CSS framework
+
+### Libraries
+- **qr-code-styling** - Advanced QR code generation
+- **jsPDF** - PDF generation library
+- **lucide-react** - Beautiful modern icons
+- **file-saver** - File download handling
+
+### Development
+- **ESLint** - Code linting
+- **PostCSS** - CSS processing
+- **Autoprefixer** - CSS vendor prefixing
+
+---
+
+## 🌐 Browser Compatibility
+
+| Browser | Version |
+|---------|---------|
+| Chrome/Edge | 90+ |
+| Firefox | 88+ |
+| Safari | 14+ |
+| Opera | 76+ |
+
+**Required Features:**
+- ES6+ JavaScript support
+- Canvas API
+- File API
+- Web Share API (optional, untuk share function)
+
+---
+
+## 📁 Project Structure
+
+```
+qr-generator/
+├── public/              # Static assets
+├── src/
+│   ├── components/      # React components
+│   │   ├── QRCodeGenerator.jsx     # Main generator component
+│   │   ├── ColorPicker.jsx         # Color picker dengan presets
+│   │   ├── StyleSelector.jsx       # QR style selector
+│   │   ├── PresetThemes.jsx        # 24 preset themes
+│   │   ├── DataTypeSelector.jsx    # 7 data types support
+│   │   ├── CornerStyleSelector.jsx # Corner customization
+│   │   └── Header.jsx              # App header
+│   ├── App.jsx          # Root component
+│   ├── main.jsx         # Entry point
+│   └── index.css        # Global styles
+├── standalone/          # Standalone HTML version
+│   ├── qr-generator.html
+│   └── README.md
+├── docker-compose.yml   # Docker compose config
+├── Dockerfile           # Docker image config
+├── nginx.conf           # Nginx config untuk production
+├── vite.config.js       # Vite configuration
+├── tailwind.config.js   # TailwindCSS configuration
+└── package.json         # Dependencies & scripts
+```
+
+---
+
+## 🐳 Docker Details
+
+### Production Container
+- **Base Image**: node:18-alpine (build), nginx:alpine (runtime)
+- **Port**: 3000
+- **Size**: ~50MB (multi-stage optimized)
+- **Server**: Nginx serving static files
+
+### Development Container
+- **Base Image**: node:18-alpine
+- **Port**: 3001
+- **Features**: Hot reload, volume mounting untuk live code updates
+- **Profile**: `dev` (must be explicitly enabled)
+
+### Security
+- Non-root user execution
+- Read-only root filesystem ready
+- No unnecessary packages
+- Minimal attack surface
+
+---
+
+## ⚙️ Configuration
+
+### Vite Config (`vite.config.js`)
+```javascript
+export default defineConfig({
+  base: '/qr-generator/',  // Base URL path
+  server: {
+    port: 9090,            // Dev server port (auto-increment jika in use)
+    open: true,            // Auto-open browser
+    hmr: true,             // Hot module replacement
+    watch: {
+      usePolling: true     // Important untuk Windows filesystem
+    }
+  }
+})
+```
+
+### TailwindCSS Customization
+- **Dark mode**: class-based toggling
+- **Custom animations**: fadeIn, slideIn, shake, pulse, bounce, glow
+- **Custom shadows**: Custom shadow utilities
+
+---
+
+## 🔧 Troubleshooting
+
+### Port Already in Use
+Vite akan otomatis try port berikutnya (9091, 9092, dll) jika 9090 sudah digunakan.
+
+### Dark Mode Not Working
+Pastikan ada theme switcher component di Header.jsx dan localStorage support.
+
+### Hot Reload Not Working (Windows)
+Config `watch: { usePolling: true }` di vite.config.js sudah included untuk fix Windows filesystem watching.
+
+### QR Code Not Scannable
+- Check contrast warning
+- Pastikan foreground dan background memiliki contrast tinggi
+- Jangan gunakan warna yang terlalu mirip
+- Test dengan berbagai QR scanner apps
+
+### Logo Upload Failed
+- Check file size < 2MB
+- Support format: PNG, JPG, GIF, WebP, SVG
+- Try compress image jika terlalu besar
+
+---
+
+## 📝 License
+
+MIT License - Free untuk personal dan commercial use.
+
+---
+
+## 🤝 Contributing
+
+Contributions welcome! Feel free untuk:
+- Report bugs via issues
+- Submit feature requests
+- Create pull requests
+
+---
+
+## 📧 Support
+
+Untuk pertanyaan dan support:
+- Create an issue di GitHub repository
+- Check existing issues untuk solutions
+
+---
+
+**Built with ❤️ using React + Vite + TailwindCSS**
 - Safari 14+
 - Opera 76+
 
